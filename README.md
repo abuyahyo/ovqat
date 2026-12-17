@@ -1,73 +1,50 @@
-
 <div align="center">
 
 <img src="icons/icon-192.png" width="96" height="96" alt="Овқат">
 
-# Овқат — Танлаб олиш
+# Овқат — Таомланиш одоблари
 
-**Ҳар бир овқат учун тоза ва ҳалол ўсимликларни ўчириш**
+**Таомланишдан олдин ва кейин ўқиладиган дуолар, ҳадислар ҳамда исломий одоблар тўплами**
 
 [**📖 Очиш → abuyahyo.github.io/ovqat**](https://abuyahyo.github.io/ovqat/)
 
 </div>
 
----
+## Имкониятлар
 
-## ✨ Имкониятлар
+- Таомланишдан олдин ва кейин ўқиладиган асосий дуолар.
+- Дуоларнинг арабча матни ва ўзбекча маъно таржимаси.
+- Таомланиш одобларига оид қисқа ва тушунарли эслатмалар.
+- `worker.js` орқали фон режимида ишлаш ва кэшлаш жараёнларини бошқариш.
 
-### 🍽 Овқат
-- Ҳар овқат аввалида тоза ovalл ў намоз ўқиш
-- Тоза сақлаш учун тавсиятлар
-
-### 🕌 Аёл учун
-- Овқатдан олдин алоҳида тоза қилинг дунё масалалари
-- Хадис ва манбаларнинг аниқ манбаи
-
----
-
-## 🚀 Ишга тушириш
+## Ишга тушириш
 
 ```bash
 git clone https://github.com/abuyahyo/ovqat.git
 cd ovqat
-# index.html браузерда очиш етади
+# Локал сервер орқали очиш (масалан: npx serve .)
 ```
 
----
+## Манбалар
 
-## 🗂 Лойиҳа тузилиши
+Дуо ва ҳадислар ишончли ҳадис тўпламлари ва дуо китобларига таяниб тайёрланади. Манбаларда хатолик ёки ноаниқлик топсангиз, Issue орқали хабар беринг.
 
-| Файл | Вазифаси |
-|------|----------|
-| `index.html` | Бутун илова |
-| `worker.js` | Илова шаклининг теза ва сервер қисми |
-| `icons/` | Иконкалар |
+## English
 
----
+# Ovqat — Etiquette of Eating
 
-## 🤝 Ҳисса қўшиш
-
-Хатолик топсангиз — [Issue](https://github.com/abuyahyo/ovqat/issues) очинг.
-
----
-
-## 🇬🇧 English
-
-<div align="center">
-
-# Ovqat — Eating Etiquette
-
-A small app about the Islamic etiquette of eating: supplications before and after meals with authentic sources.
-
-</div>
+A simple collection of supplications (duas) before and after meals, along with Prophetic traditions and Islamic manners of eating.
 
 ### Features
-- Duas before and after eating with authentic hadith references
-- Practical etiquette reminders
 
-### Usage
+- Key duas for before and after meals
+- Arabic text with Uzbek translations
+- Concise guide to daily eating etiquette
+
+### Local Usage
+
 ```bash
 git clone https://github.com/abuyahyo/ovqat.git
 cd ovqat
-# open index.html in a browser
+# Serve locally (for example: npx serve .)
 ```
