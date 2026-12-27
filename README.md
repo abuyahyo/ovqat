@@ -24,6 +24,8 @@
 - `worker.js` — Gemini API сўровларини Cloudflare Worker орқали ўтказади. `GEMINI_API_KEY` Worker муҳитида махфий сақланади.
 - `sw.js` — браузер Service Worker’и; илова файлларини офлайн очиш учун кэшлайди. Янги AI таклифлари ва рецептларини олиш учун интернет керак.
 
+`wrangler.toml`даги `OVQAT_RATE_LIMIT` binding’ини deploy қилиш учун **Wrangler 4.36.0 ёки ундан янги** версия керак. Лимит Cloudflare location бўйича тахминий ҳисобланади; у глобал қатъий лимит ҳам, тўлиқ аутентификация ҳам эмас.
+
 ## Локал ишга тушириш
 
 ```bash
@@ -64,4 +66,4 @@ cd ovqat
 npx serve .
 ```
 
-Deploy `worker.js` as a Cloudflare Worker and configure `GEMINI_API_KEY` in the Worker environment to enable AI features.
+Deploy `worker.js` as a Cloudflare Worker with **Wrangler 4.36.0 or newer**, configure `GEMINI_API_KEY` as a Worker secret, and deploy the `OVQAT_RATE_LIMIT` binding from `wrangler.toml` to enable AI features. The limiter is approximate per Cloudflare location; it is not a global hard cap or full authentication.

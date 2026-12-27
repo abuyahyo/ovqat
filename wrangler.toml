@@ -1,3 +1,13 @@
 name = "ovqat"
 main = "worker.js"
 compatibility_date = "2026-05-19"
+
+# Requires Wrangler >= 4.36.0. This is approximate per Cloudflare location,
+# not a global hard cap or authentication mechanism.
+[[ratelimits]]
+name = "OVQAT_RATE_LIMIT"
+namespace_id = "2026122701"
+
+[ratelimits.simple]
+limit = 25
+period = 60
