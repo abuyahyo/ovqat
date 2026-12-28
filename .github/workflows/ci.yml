@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application and Worker syntax
+        run: |
+          node --check app.js
+          node --check worker.js
+      - name: Test Worker request guards
+        run: node --test test/worker.test.mjs
