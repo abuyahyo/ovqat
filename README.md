@@ -1,12 +1,14 @@
 <div align="center">
 
-<img src="icons/icon-192.png" width="96" height="96" alt="Овқат">
+<img src="icon-192.png" width="96" height="96" alt="Овқат">
 
 # Овқат — Масаллиқлардан таом ва рецепт таклифлари
 
 **Масаллиқларни киритиб, улардан тайёрланадиган таом ғоялари ва танланган таом учун рецепт олишга ёрдам берадиган веб-илова.**
 
 [**Иловани очиш → abuyahyo.github.io/ovqat**](https://abuyahyo.github.io/ovqat/)
+
+![Ovqat ingredient planner](docs/images/ingredient-planner.png)
 
 </div>
 
@@ -26,6 +28,18 @@
 
 `wrangler.toml`даги `OVQAT_RATE_LIMIT` binding’ини deploy қилиш учун **Wrangler 4.36.0 ёки ундан янги** версия керак. Лимит Cloudflare location бўйича тахминий ҳисобланади; у глобал қатъий лимит ҳам, тўлиқ аутентификация ҳам эмас.
 
+### Тестлар ва CI
+
+Node.js 22 ёки янгироғида Worker’нинг HTTP текширувларини ишга тушириш мумкин. Тестлар Gemini’га уланмайди ва реал API калитини талаб қилмайди:
+
+```bash
+node --check app.js
+node --check worker.js
+node --test test/worker.test.mjs
+```
+
+GitHub Actions шу текширувларни pull request ва `main`’га push пайтида бажаради.
+
 ## Локал ишга тушириш
 
 ```bash
@@ -43,6 +57,8 @@ AI функцияларидан фойдаланиш учун `worker.js`ни Cl
 A web app that uses the ingredients you enter to suggest dishes and generate a recipe for a selected dish.
 
 [**Open the app → abuyahyo.github.io/ovqat**](https://abuyahyo.github.io/ovqat/)
+
+![Ovqat ingredient planner](docs/images/ingredient-planner.png)
 
 ### Features
 
@@ -67,3 +83,15 @@ npx serve .
 ```
 
 Deploy `worker.js` as a Cloudflare Worker with **Wrangler 4.36.0 or newer**, configure `GEMINI_API_KEY` as a Worker secret, and deploy the `OVQAT_RATE_LIMIT` binding from `wrangler.toml` to enable AI features. The limiter is approximate per Cloudflare location; it is not a global hard cap or full authentication.
+
+### Tests and CI
+
+The built-in Node tests exercise the Worker request checks without calling Gemini or requiring a real API key:
+
+```bash
+node --check app.js
+node --check worker.js
+node --test test/worker.test.mjs
+```
+
+GitHub Actions runs these checks on pull requests and pushes to `main`.
